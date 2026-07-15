@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice Data Extraction System</title>
+</head>
+<body>
+
+    <h1>Invoice Data Extraction System</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="invoice">
+        <button type="submit">Upload</button>
+    </form>
+
+    <hr>
+
+    <h2>Extracted Data</h2>
+
+    <p>Invoice Number: {{ invoice_number }}</p>
+    <p>Invoice Date: {{ invoice_date }}</p>
+    <p>Vendor Name: {{ vendor_name }}</p>
+    <p>Total Amount: {{ total_amount }}</p>
+
+</body>
+</html>
