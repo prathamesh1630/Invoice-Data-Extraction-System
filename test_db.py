@@ -1,27 +1,22 @@
+"""Optional, read-only smoke test for a configured MySQL server."""
+
+import os
+import unittest
+
 from db import get_connection
-from db import save_invoice
-
-print("Starting...")
-
-try:
-    conn = get_connection()
-
-    print("Database Connected Successfully")
-
-    conn.close()
-
-    data = {
-    "invoice_number": "INV-2026-002",
-    "invoice_date": "19/06/2026",
-    "vendor_name": "ABC Technologies Pvt Ltd",
-    "total_amount": "12095.00"
-    }
 
 
-    save_invoice(data)
+@unittest.skipUnless(os.getenv("RUN_DB_INTEGRATION") == "1", "set RUN_DB_INTEGRATION=1 to check a live MySQL connection")
+class MySQLConnectionSmokeTest(unittest.TestCase):
+    def test_connection_can_execute_read_only_query(self):
+        connection = get_connection()
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT 1")
+                self.assertEqual(cursor.fetchone()[0], 1)
+        finally:
+            connection.close()
 
-except Exception as e:
-    print("ERROR:")
-    print(e)
 
-print("Finished")
+if __name__ == "__main__":
+    unittest.main()

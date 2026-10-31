@@ -1,25 +1,27 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Invoice Data Extraction System</title>
-</head>
-<body>
-
-    <h1>Invoice Data Extraction System</h1>
-
-    <form method="POST" enctype="multipart/form-data">
-        <input type="file" name="invoice">
-        <button type="submit">Upload</button>
-    </form>
-
-    <hr>
-
-    <h2>Extracted Data</h2>
-
-    <p>Invoice Number: {{ invoice_number }}</p>
-    <p>Invoice Date: {{ invoice_date }}</p>
-    <p>Vendor Name: {{ vendor_name }}</p>
-    <p>Total Amount: {{ total_amount }}</p>
-
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Upload invoice · Invoice Manager{% endblock %}
+{% block content %}
+<h1>Invoice Data Extraction</h1>
+<p class="muted">Upload a clear invoice image to extract its key fields.</p>
+<form method="post" enctype="multipart/form-data" class="toolbar">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="file" name="invoice" accept=".jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff,image/*" required>
+    <button type="submit">Upload and extract</button>
+</form>
+<small>Supported formats: JPG, PNG, WEBP, BMP, TIFF. Maximum size: 10 MB.</small>
+{% if message %}<p class="notice" role="status">{{ message }}</p>{% endif %}
+{% if warning %}<p class="notice" role="alert">{{ warning }}</p>{% endif %}
+{% if data %}
+<h2>Extraction result</h2>
+<dl>
+    <dt>Invoice number</dt><dd>{{ data.invoice_number or 'Not found' }}</dd>
+    <dt>Invoice date</dt><dd>{{ data.invoice_date or 'Not found' }}</dd>
+    <dt>Vendor name</dt><dd>{{ data.vendor_name or 'Not found' }}</dd>
+    <dt>Total amount</dt><dd>{{ data.total_amount or 'Not found' }}</dd>
+</dl>
+{% if data.errors %}
+<h3>Review required</h3>
+<ul>{% for field, reason in data.errors.items() %}<li>{{ field.replace('_', ' ') }}: {{ reason }}</li>{% endfor %}</ul>
+{% endif %}
+{% endif %}
+{% endblock %}

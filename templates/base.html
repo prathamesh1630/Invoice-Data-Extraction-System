@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Invoice Manager{% endblock %}</title>
+    <style>
+        :root { color-scheme: light; font-family: Arial, sans-serif; color: #172033; background: #f4f6fa; }
+        * { box-sizing: border-box; }
+        body { max-width: 1120px; margin: 28px auto; padding: 0 18px; }
+        header, main, .card { background: #fff; border: 1px solid #dce2ec; border-radius: 12px; }
+        header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 16px 22px; margin-bottom: 20px; }
+        header strong { font-size: 1.12rem; }
+        nav { display: flex; flex-wrap: wrap; gap: 16px; }
+        a { color: #2858bd; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        main { padding: 24px; box-shadow: 0 8px 28px #14213d0d; }
+        h1 { margin: 0 0 12px; font-size: 1.65rem; }
+        h2 { margin-top: 28px; }
+        button, .button { display: inline-block; border: 0; border-radius: 6px; background: #2858bd; color: white; padding: 10px 15px; cursor: pointer; font: inherit; }
+        .button.secondary { background: #edf2fa; color: #172033; }
+        .button.danger, button.danger { background: #a32929; }
+        input { border: 1px solid #bbc5d5; border-radius: 5px; padding: 9px; max-width: 100%; }
+        label { display: inline-flex; gap: 7px; align-items: center; }
+        .notice { padding: 12px; border-radius: 6px; background: #eef4ff; margin: 14px 0; }
+        .error { background: #fff0f0; color: #8d2020; }
+        .success { background: #eaf8ef; color: #17663a; }
+        .muted, small { color: #536078; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+        .card { padding: 18px; }
+        .metric { display: block; font-size: 1.6rem; font-weight: 700; margin-top: 8px; overflow-wrap: anywhere; }
+        .toolbar, .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 16px 0; }
+        .field { display: grid; gap: 5px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { text-align: left; border-bottom: 1px solid #e2e7ef; padding: 11px 9px; vertical-align: top; }
+        th { background: #f7f9fc; white-space: nowrap; }
+        .pagination { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+        dl { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 12px; }
+        dt { font-weight: 700; } dd { margin: 0; overflow-wrap: anywhere; }
+        @media (max-width: 600px) { body { margin: 12px auto; padding: 0 10px; } main { padding: 17px; } dl { grid-template-columns: 1fr; gap: 4px; } dd { margin-bottom: 10px; } }
+    </style>
+</head>
+<body>
+<header>
+    <strong>Invoice Manager</strong>
+    <nav aria-label="Main navigation">
+        <a href="{{ url_for('home') }}">Upload</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('invoice_history') }}">Invoice history</a>
+    </nav>
+</header>
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<p class="notice {{ category }}" role="status">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Invoice history · Invoice Manager{% endblock %}
+{% block content %}
+<h1>Invoice history</h1>
+<form method="get" action="{{ url_for('invoice_history') }}" class="filters">
+    <div class="field"><label for="q">Invoice number or vendor</label><input id="q" name="q" value="{{ search or '' }}" maxlength="100"></div>
+    <div class="field"><label for="date_from">Date from</label><input id="date_from" type="date" name="date_from" value="{{ date_from or '' }}"></div>
+    <div class="field"><label for="date_to">Date to</label><input id="date_to" type="date" name="date_to" value="{{ date_to or '' }}"></div>
+    <button type="submit">Search and filter</button>
+    <a class="button secondary" href="{{ url_for('invoice_history') }}">Clear</a>
+    <a class="button secondary" href="{{ url_for('invoice_export') }}">Export CSV</a>
+</form>
+{% if result %}
+<p class="muted">{{ result.total }} invoice{{ '' if result.total == 1 else 's' }} found.</p>
+{% if result.invoices %}
+<div class="table-wrap"><table>
+    <thead><tr><th>Invoice number</th><th>Date</th><th>Vendor</th><th>Total</th><th></th></tr></thead>
+    <tbody>{% for invoice in result.invoices %}
+    <tr>
+        <td><a href="{{ url_for('invoice_detail', invoice_id=invoice.id) }}">{{ invoice.invoice_number }}</a></td>
+        <td>{{ invoice.invoice_date }}</td><td>{{ invoice.vendor_name }}</td><td>{{ invoice.total_amount|money }}</td>
+        <td><a href="{{ url_for('invoice_detail', invoice_id=invoice.id) }}">Details</a></td>
+    </tr>
+    {% endfor %}</tbody>
+</table></div>
+<nav class="pagination" aria-label="Invoice pages">
+    {% if result.page > 1 %}<a href="{{ url_for('invoice_history', q=search, date_from=date_from, date_to=date_to, page=result.page-1) }}">← Previous</a>{% else %}<span></span>{% endif %}
+    <span>Page {{ result.page }} of {{ result.total_pages }}</span>
+    {% if result.page < result.total_pages %}<a href="{{ url_for('invoice_history', q=search, date_from=date_from, date_to=date_to, page=result.page+1) }}">Next →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% else %}<p class="muted">No invoices match these filters.</p>{% endif %}
+{% endif %}
+{% endblock %}

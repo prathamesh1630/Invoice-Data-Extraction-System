@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Invoice details · Invoice Manager{% endblock %}
+{% block content %}
+{% if invoice %}
+<p><a href="{{ url_for('invoice_history') }}">← Back to invoice history</a></p>
+<h1>Invoice {{ invoice.invoice_number }}</h1>
+<dl>
+    <dt>Record ID</dt><dd>{{ invoice.id }}</dd>
+    <dt>Invoice number</dt><dd>{{ invoice.invoice_number }}</dd>
+    <dt>Invoice date</dt><dd>{{ invoice.invoice_date }}</dd>
+    <dt>Vendor name</dt><dd>{{ invoice.vendor_name }}</dd>
+    <dt>Total amount</dt><dd>{{ invoice.total_amount|money }}</dd>
+</dl>
+<section class="card" aria-labelledby="delete-heading">
+    <h2 id="delete-heading">Delete invoice</h2>
+    <p>This permanently deletes this invoice record. Confirm below to continue.</p>
+    <form method="post" action="{{ url_for('invoice_delete', invoice_id=invoice.id) }}" onsubmit="return confirm('Delete invoice {{ invoice.invoice_number }}? This cannot be undone.');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label><input type="checkbox" name="confirm_delete" value="yes" required> I confirm that I want to delete this invoice.</label>
+        <button class="danger" type="submit">Delete invoice</button>
+    </form>
+</section>
+{% endif %}
+{% endblock %}

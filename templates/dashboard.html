@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Invoice Manager{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">Summary calculated from the records currently stored in MySQL.</p>
+{% if summary %}
+<section class="grid" aria-label="Invoice summary">
+    <article class="card"><span class="muted">Total invoices</span><span class="metric">{{ summary.invoice_count }}</span></article>
+    <article class="card"><span class="muted">Total invoice value</span><span class="metric">{{ summary.total_value|money }}</span></article>
+    <article class="card"><span class="muted">Average invoice value</span><span class="metric">{{ summary.average_value|money }}</span></article>
+</section>
+<h2>Recent invoices</h2>
+{% if summary.recent_invoices %}
+<div class="table-wrap"><table>
+    <thead><tr><th>Invoice number</th><th>Date</th><th>Vendor</th><th>Total</th></tr></thead>
+    <tbody>{% for invoice in summary.recent_invoices %}
+    <tr>
+        <td><a href="{{ url_for('invoice_detail', invoice_id=invoice.id) }}">{{ invoice.invoice_number }}</a></td>
+        <td>{{ invoice.invoice_date }}</td><td>{{ invoice.vendor_name }}</td><td>{{ invoice.total_amount|money }}</td>
+    </tr>
+    {% endfor %}</tbody>
+</table></div>
+{% else %}<p class="muted">There are no invoice records yet.</p>{% endif %}
+<p><a class="button secondary" href="{{ url_for('invoice_history') }}">Browse all invoices</a></p>
+{% endif %}
+{% endblock %}

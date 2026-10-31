@@ -6,6 +6,7 @@ uploads/
 *.png
 *.jpg
 *.jpeg
+!data/sample_data/85561a10-dc91-41fc-8b96-8d5dda91d07e.png
 
 .env
 .vscode/
